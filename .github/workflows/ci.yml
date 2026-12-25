@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROJECT: EmailHelper.xcodeproj
+  SCHEME: EmailHelper
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Build and test
+    # For a project that needs Xcode 26, change this to macos-26
+    runs-on: xcode-27
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Show Xcode version and schemes
+        run: |
+          xcodebuild -version
+          xcodebuild -list -project "$PROJECT"
+
+      # Uses the Mac if the app supports macOS, otherwise an iPhone simulator
+      - name: Choose where to run
+        run: |
+          platforms=$(xcodebuild -showBuildSettings -json -project "$PROJECT" -scheme "$SCHEME" \
+            | jq -r '.[0].buildSettings.SUPPORTED_PLATFORMS')
+          echo "Supported platforms: $platforms"
+
+          if [[ "$platforms" == *macosx* ]]; then
+            destination="platform=macOS"
+          else
+            simulator=$(xcrun simctl list devices available --json \
+              | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid // empty')
+            if [[ -z "$simulator" ]]; then
+              echo "::error::No iPhone simulator found on this runner"
+              exit 1
+            fi
+            destination="platform=iOS Simulator,id=$simulator"
+          fi
+
+          echo "Destination: $destination"
+          echo "DESTINATION=$destination" >> "$GITHUB_ENV"
+
+      # Signs locally ("-"), so no Apple certificates are needed
+      - name: Build
+        run: |
+          xcodebuild build \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -destination "$DESTINATION" \
+            -derivedDataPath build \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+
+      - name: Test
+        run: |
+          test_targets=$(xcodebuild -list -json -project "$PROJECT" \
+            | jq '[.project.targets[] | select(endswith("Tests"))] | length')
+          if [[ "$test_targets" -eq 0 ]]; then
+            echo "::notice::No test targets found, skipping tests"
+            exit 0
+          fi
+
+          xcodebuild test \
+            -project "$PROJECT" \
+            -scheme "$SCHEME" \
+            -destination "$DESTINATION" \
+            -derivedDataPath build \
+            -resultBundlePath TestResults.xcresult \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
+
+      - name: Upload test results if something failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TestResults
+          path: TestResults.xcresult
+          if-no-files-found: ignore
