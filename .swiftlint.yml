@@ -1,0 +1,37 @@
+# SwiftLint settings for EmailHelper
+# Warnings show up in the results; only errors fail CI.
+
+excluded:
+  - .build
+  - build
+  - DerivedData
+  - Pods
+
+disabled_rules:
+  - todo                  # allow TODO and FIXME comments
+  - trailing_whitespace   # Xcode often leaves spaces on blank lines
+
+opt_in_rules:
+  - empty_count           # prefer isEmpty over count == 0
+  - first_where           # prefer first(where:) over filter { }.first
+  - force_unwrapping      # warn about value!
+
+line_length:
+  warning: 140
+  error: 200
+  ignores_urls: true
+  ignores_comments: true
+
+identifier_name:
+  min_length:
+    warning: 2
+    error: 1
+  excluded: [i, x, y, id]
+
+function_body_length:
+  warning: 60
+  error: 120
+
+type_body_length:
+  warning: 300
+  error: 500
