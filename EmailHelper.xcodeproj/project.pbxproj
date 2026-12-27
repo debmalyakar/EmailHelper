@@ -29,9 +29,23 @@
 		DFE7A04530DEF9E7004D5A11 /* EmailHelperUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EmailHelperUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		DFD4921030DFA4D90044A07C /* Exceptions for "EmailHelper" folder in "EmailHelper" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Packages/NavigationKit,
+				Packages/PersistenceKit,
+			);
+			target = DFE7A02D30DEF9E5004D5A11 /* EmailHelper */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		DFE7A03030DEF9E5004D5A11 /* EmailHelper */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DFD4921030DFA4D90044A07C /* Exceptions for "EmailHelper" folder in "EmailHelper" target */,
+			);
 			path = EmailHelper;
 			sourceTree = "<group>";
 		};
