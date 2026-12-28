@@ -9,9 +9,10 @@ import SwiftUI
 
 @main
 struct EmailHelperApp: App {
+    let appCoordinator : AppCoordinator = AppCoordinator()
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView(app: appCoordinator)
         }
     }
 }

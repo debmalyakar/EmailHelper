@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		DFC64B1C30E0F642005525F3 /* ComposeEmailFeature in Frameworks */ = {isa = PBXBuildFile; productRef = DFC64B1B30E0F642005525F3 /* ComposeEmailFeature */; };
+		DFC64B1E30E0F647005525F3 /* NavigationKit in Frameworks */ = {isa = PBXBuildFile; productRef = DFC64B1D30E0F647005525F3 /* NavigationKit */; };
+		DFC64B2030E0F64B005525F3 /* PersistenceKit in Frameworks */ = {isa = PBXBuildFile; productRef = DFC64B1F30E0F64B005525F3 /* PersistenceKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		DFE7A03C30DEF9E7004D5A11 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -33,6 +39,7 @@
 		DFD4921030DFA4D90044A07C /* Exceptions for "EmailHelper" folder in "EmailHelper" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Packages/Features/ComposeEmailFeature,
 				Packages/NavigationKit,
 				Packages/PersistenceKit,
 			);
@@ -66,6 +73,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DFC64B1C30E0F642005525F3 /* ComposeEmailFeature in Frameworks */,
+				DFC64B1E30E0F647005525F3 /* NavigationKit in Frameworks */,
+				DFC64B2030E0F64B005525F3 /* PersistenceKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -86,12 +96,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		DFC64B1A30E0F642005525F3 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		DFE7A02530DEF9E5004D5A11 = {
 			isa = PBXGroup;
 			children = (
 				DFE7A03030DEF9E5004D5A11 /* EmailHelper */,
 				DFE7A03E30DEF9E7004D5A11 /* EmailHelperTests */,
 				DFE7A04830DEF9E7004D5A11 /* EmailHelperUITests */,
+				DFC64B1A30E0F642005525F3 /* Frameworks */,
 				DFE7A02F30DEF9E5004D5A11 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -126,6 +144,9 @@
 			);
 			name = EmailHelper;
 			packageProductDependencies = (
+				DFC64B1B30E0F642005525F3 /* ComposeEmailFeature */,
+				DFC64B1D30E0F647005525F3 /* NavigationKit */,
+				DFC64B1F30E0F64B005525F3 /* PersistenceKit */,
 			);
 			productName = EmailHelper;
 			productReference = DFE7A02E30DEF9E5004D5A11 /* EmailHelper.app */;
@@ -584,6 +605,21 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DFC64B1B30E0F642005525F3 /* ComposeEmailFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ComposeEmailFeature;
+		};
+		DFC64B1D30E0F647005525F3 /* NavigationKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NavigationKit;
+		};
+		DFC64B1F30E0F64B005525F3 /* PersistenceKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PersistenceKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = DFE7A02630DEF9E5004D5A11 /* Project object */;
 }

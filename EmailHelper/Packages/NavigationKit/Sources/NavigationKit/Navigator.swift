@@ -12,32 +12,34 @@ import Observation
 
 public protocol Routable : Hashable , Identifiable {}
 
-extension Routable {
+public extension Routable {
     var id : Self { self }
 }
 
-public protocol Navigating {
+public protocol Navigating : Observable{
     func push(route : any Routable)
     func pop(route : any Routable)
     func popToRoot()
 }
 
-final class Navigator : Navigating {
-    var path: NavigationPath
-    
-    init(path: NavigationPath) {
+@Observable
+public final class Navigator : Navigating {
+    public var path: NavigationPath
+
+    public init(path: NavigationPath) {
         self.path = path
     }
-    
-    func push(route: any Routable) {
+
+    public func push(route: any Routable) {
         path.append(route)
     }
-    
-    func pop(route : any Routable) {
+
+    public func pop(route: any Routable) {
         guard !path.isEmpty else { return }
         path.removeLast()
     }
-    func popToRoot() {
+
+    public func popToRoot() {
         path = .init()
     }
 }

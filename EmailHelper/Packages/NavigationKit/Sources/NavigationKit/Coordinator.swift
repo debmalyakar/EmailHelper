@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 
+@MainActor
 public protocol Coordinator : AnyObject , Observable {
     associatedtype Destination : View
     associatedtype Route : Routable
@@ -24,7 +25,7 @@ public protocol Coordinator : AnyObject , Observable {
 
 public enum PresentationStyle { case sheet, fullScreenCover }
 
-extension Coordinator {
+public extension Coordinator {
     func present(_ route: Route, as style: PresentationStyle) {
         switch style {
         case .sheet:           sheet = route
