@@ -92,7 +92,15 @@ struct ComposeEmailView: View {
     }
     
     var toneView : some View {
-        ToneView(headerText: viewModel.toneText , firstButtonText: viewModel.formalText , secondButtonText:  viewModel.friendlyText, thirdButtonText: viewModel.shortText , firstButtonImage : Image(systemName: "briefcase"), secondButtonImage:Image(systemName: "face.smiling") , thirdButtonImage : Image(systemName: "bolt"))
+        ToneView(
+            headerText: viewModel.toneText,
+            firstButtonText: viewModel.formalText,
+            secondButtonText: viewModel.friendlyText,
+            thirdButtonText: viewModel.shortText,
+            firstButtonImage: Image(systemName: "briefcase"),
+            secondButtonImage: Image(systemName: "face.smiling"),
+            thirdButtonImage: Image(systemName: "bolt")
+        )
             .frame(height: 55)
             .frame(maxWidth: .infinity, alignment: .center)
             .padding(EdgeInsets(top: 20, leading: 0, bottom: 8, trailing: 0))
