@@ -8,12 +8,12 @@
 import SwiftUI
 
 struct ToneButton: View {
-    @State var isSelected : Bool = false
+    var isSelected : Bool = false
     
     var image : Image
     var text : String
     
-    var onSelection : (() -> Void)? = nil
+    var onSelection : (() -> Void)
     
     var selectedColor = Color.white
     var unSelectedTextColor = Color.black
@@ -25,8 +25,8 @@ struct ToneButton: View {
     var body: some View {
         
         Button(action : {
-            onSelection?()
-            isSelected.toggle()
+            onSelection()
+//            isSelected.toggle()
         } , label : {
             VStack(alignment : .center , spacing: 0) {
                 image
@@ -48,8 +48,8 @@ struct ToneButton: View {
 }
 
 #Preview {
-    ToneButton(isSelected : true, image: Image(systemName: "face.smiling"), text: "Friendly")
+    ToneButton(isSelected : true, image: Image(systemName: "face.smiling"), text: "Friendly", onSelection: {})
 }
 #Preview {
-    ToneButton(isSelected : false, image: Image(systemName: "heart.fill"), text: "Friendly")
+    ToneButton(isSelected : false, image: Image(systemName: "heart.fill"), text: "Friendly", onSelection: {})
 }

@@ -7,6 +7,7 @@
 
 import Foundation
 import Observation
+import Common
 
 @Observable
 final class ComposeEmailViewModel {
@@ -25,4 +26,41 @@ final class ComposeEmailViewModel {
     let checkerText = "Checker"
     let onDeviceText = "On Device"
     let cloudText = "Cloud"
+    
+    let characterLimit : Int = 500
+    var initialPrompt : String = ""
+    
+    var textCount : Int {
+        initialPrompt.count
+    }
+    
+    func refreshAction() {
+        initialPrompt = ""
+    }
+    
+    var selectedTone: Tone = .formal
+    
+    func formalTapped() {
+        selectedTone = .formal
+    }
+    
+    func friendlyTapped() {
+        selectedTone = .friendly
+    }
+    
+    func shortTapped() {
+        selectedTone = .short
+    }
+    
+    var isFormalSelected: Bool {
+        selectedTone == .formal
+    }
+    
+    var isFriendlySelected: Bool {
+        selectedTone == .friendly
+    }
+    
+    var isShortSelected: Bool {
+        selectedTone == .short
+    }
 }

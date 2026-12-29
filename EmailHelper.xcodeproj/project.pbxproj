@@ -10,6 +10,8 @@
 		DFC64B1C30E0F642005525F3 /* ComposeEmailFeature in Frameworks */ = {isa = PBXBuildFile; productRef = DFC64B1B30E0F642005525F3 /* ComposeEmailFeature */; };
 		DFC64B1E30E0F647005525F3 /* NavigationKit in Frameworks */ = {isa = PBXBuildFile; productRef = DFC64B1D30E0F647005525F3 /* NavigationKit */; };
 		DFC64B2030E0F64B005525F3 /* PersistenceKit in Frameworks */ = {isa = PBXBuildFile; productRef = DFC64B1F30E0F64B005525F3 /* PersistenceKit */; };
+		DFDBAFA330E24F49005C3457 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = DFDBAFA230E24F49005C3457 /* DesignSystem */; };
+		DFDBAFA630E28812005C3457 /* Common in Frameworks */ = {isa = PBXBuildFile; productRef = DFDBAFA530E28812005C3457 /* Common */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -39,6 +41,8 @@
 		DFD4921030DFA4D90044A07C /* Exceptions for "EmailHelper" folder in "EmailHelper" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Packages/Common,
+				Packages/DesignSystem,
 				Packages/Features/ComposeEmailFeature,
 				Packages/NavigationKit,
 				Packages/PersistenceKit,
@@ -73,9 +77,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DFDBAFA630E28812005C3457 /* Common in Frameworks */,
 				DFC64B1C30E0F642005525F3 /* ComposeEmailFeature in Frameworks */,
 				DFC64B1E30E0F647005525F3 /* NavigationKit in Frameworks */,
 				DFC64B2030E0F64B005525F3 /* PersistenceKit in Frameworks */,
+				DFDBAFA330E24F49005C3457 /* DesignSystem in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -147,6 +153,8 @@
 				DFC64B1B30E0F642005525F3 /* ComposeEmailFeature */,
 				DFC64B1D30E0F647005525F3 /* NavigationKit */,
 				DFC64B1F30E0F64B005525F3 /* PersistenceKit */,
+				DFDBAFA230E24F49005C3457 /* DesignSystem */,
+				DFDBAFA530E28812005C3457 /* Common */,
 			);
 			productName = EmailHelper;
 			productReference = DFE7A02E30DEF9E5004D5A11 /* EmailHelper.app */;
@@ -430,6 +438,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = E66Y7ZS754;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -461,6 +470,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = E66Y7ZS754;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -618,6 +628,14 @@
 		DFC64B1F30E0F64B005525F3 /* PersistenceKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = PersistenceKit;
+		};
+		DFDBAFA230E24F49005C3457 /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DesignSystem;
+		};
+		DFDBAFA530E28812005C3457 /* Common */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Common;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

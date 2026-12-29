@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import DesignSystem
 
 struct ComposeEmailView: View {
     @State var viewModel : ComposeEmailViewModel
@@ -17,7 +18,9 @@ struct ComposeEmailView: View {
                 ScrollView {
                     VStack(alignment: .leading) {
                                             
-                        Button(action : {} , label : {
+                        Button(action : {
+                            viewModel.refreshAction()
+                        } , label : {
                             Image(systemName: "clock.arrow.circlepath")
                                 .resizable()
                                 .frame(width: 25, height: 25)
@@ -34,13 +37,14 @@ struct ComposeEmailView: View {
                             .foregroundColor(.secondary)
                             
                         VStack {
-                            TextField(viewModel.typeHereText, text: .constant("") , axis : .vertical)
+                            TextField(viewModel.typeHereText, text: $viewModel.initialPrompt , axis : .vertical)
                                 .lineLimit(5...8)
                                 .font(.body)
                                 .frame(height : 100)
                                 .padding(10)
+                                .limitTextField(text: $viewModel.initialPrompt, limit: viewModel.characterLimit)
                             
-                            Text("46/500")
+                            Text("\(viewModel.textCount)/\(viewModel.characterLimit)")
                                 .font(.footnote)
                                 .foregroundColor(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .trailing)
@@ -57,6 +61,7 @@ struct ComposeEmailView: View {
                             .padding(.top)
                     }
                 }
+                .scrollDismissesKeyboard(.immediately)
                 .background(            Color(UIColor.systemGroupedBackground).ignoresSafeArea())
                 .padding(.horizontal)
 
@@ -99,7 +104,19 @@ struct ComposeEmailView: View {
             thirdButtonText: viewModel.shortText,
             firstButtonImage: Image(systemName: "briefcase"),
             secondButtonImage: Image(systemName: "face.smiling"),
-            thirdButtonImage: Image(systemName: "bolt")
+            thirdButtonImage: Image(systemName: "bolt"),
+            isFirstButtonSelected: viewModel.isFormalSelected,
+            isSecondButtonSelected: viewModel.isFriendlySelected,
+            isThirdButtonSelected: viewModel.isShortSelected,
+            firstButtonCallback: {
+                viewModel.formalTapped()
+            },
+            secondButtonCallback: {
+                viewModel.friendlyTapped()
+            },
+            thirdButtonCallback: {
+                viewModel.shortTapped()
+            }
         )
             .frame(height: 55)
             .frame(maxWidth: .infinity, alignment: .center)

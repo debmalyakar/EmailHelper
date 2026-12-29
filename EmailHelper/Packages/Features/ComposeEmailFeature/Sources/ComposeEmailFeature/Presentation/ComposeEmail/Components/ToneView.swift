@@ -19,6 +19,14 @@ struct ToneView: View {
     var secondButtonImage : Image
     var thirdButtonImage : Image
     
+    var isFirstButtonSelected : Bool
+    var isSecondButtonSelected : Bool
+    var isThirdButtonSelected : Bool
+    
+    var firstButtonCallback : (() -> ())
+    var secondButtonCallback : (() -> ())
+    var thirdButtonCallback : (() -> ())
+
 
     
     var body: some View {
@@ -28,9 +36,9 @@ struct ToneView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .foregroundColor(.secondary)
             HStack {
-                ToneButton(isSelected : true, image: firstButtonImage , text: firstButtonText)
-                ToneButton(isSelected : true, image: secondButtonImage, text: secondButtonText)
-                ToneButton(isSelected : true, image: thirdButtonImage, text: thirdButtonText)
+                ToneButton(isSelected : isFirstButtonSelected, image: firstButtonImage , text: firstButtonText , onSelection: firstButtonCallback)
+                ToneButton(isSelected : isSecondButtonSelected, image: secondButtonImage, text: secondButtonText , onSelection: secondButtonCallback)
+                ToneButton(isSelected : isThirdButtonSelected, image: thirdButtonImage, text: thirdButtonText , onSelection: thirdButtonCallback)
             }
             
             .frame(maxWidth: .infinity)
@@ -40,5 +48,9 @@ struct ToneView: View {
 }
 
 #Preview {
-    ToneView(headerText: "TONE" , firstButtonText: "Formal" , secondButtonText: "Friendly" , thirdButtonText: "Short" , firstButtonImage : Image(systemName: "face.smiling"), secondButtonImage:Image(systemName: "face.smiling.fill") , thirdButtonImage : Image(systemName: "face.smiling.fill"))
+    ToneView(headerText: "TONE" , firstButtonText: "Formal" , secondButtonText: "Friendly" , thirdButtonText: "Short" , firstButtonImage : Image(systemName: "face.smiling"), secondButtonImage:Image(systemName: "face.smiling.fill") , thirdButtonImage : Image(systemName: "face.smiling.fill"),
+             isFirstButtonSelected: false , isSecondButtonSelected: false , isThirdButtonSelected: false,
+             firstButtonCallback: {} ,
+             secondButtonCallback: {},
+             thirdButtonCallback: {})
 }
