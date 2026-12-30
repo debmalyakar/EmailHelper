@@ -8,19 +8,3 @@ public enum Tone {
     case friendly
     case short
 }
-
-public enum AiType {
-    case onDevice
-    case cloud
-}
-
-public extension AiType {
-    func getName() -> String {
-        switch self {
-        case .onDevice:
-            return "On Device"
-        case .cloud:
-            return "Cloud"
-        }
-    }
-}

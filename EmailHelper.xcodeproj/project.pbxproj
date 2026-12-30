@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DFBD9F7430E4224000DA635C /* AIKit in Frameworks */ = {isa = PBXBuildFile; productRef = DFBD9F7330E4224000DA635C /* AIKit */; };
 		DFC64B1C30E0F642005525F3 /* ComposeEmailFeature in Frameworks */ = {isa = PBXBuildFile; productRef = DFC64B1B30E0F642005525F3 /* ComposeEmailFeature */; };
 		DFC64B1E30E0F647005525F3 /* NavigationKit in Frameworks */ = {isa = PBXBuildFile; productRef = DFC64B1D30E0F647005525F3 /* NavigationKit */; };
 		DFC64B2030E0F64B005525F3 /* PersistenceKit in Frameworks */ = {isa = PBXBuildFile; productRef = DFC64B1F30E0F64B005525F3 /* PersistenceKit */; };
@@ -41,6 +42,7 @@
 		DFD4921030DFA4D90044A07C /* Exceptions for "EmailHelper" folder in "EmailHelper" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Packages/AIKit,
 				Packages/Common,
 				Packages/DesignSystem,
 				Packages/Features/ComposeEmailFeature,
@@ -80,6 +82,7 @@
 				DFDBAFA630E28812005C3457 /* Common in Frameworks */,
 				DFC64B1C30E0F642005525F3 /* ComposeEmailFeature in Frameworks */,
 				DFC64B1E30E0F647005525F3 /* NavigationKit in Frameworks */,
+				DFBD9F7430E4224000DA635C /* AIKit in Frameworks */,
 				DFC64B2030E0F64B005525F3 /* PersistenceKit in Frameworks */,
 				DFDBAFA330E24F49005C3457 /* DesignSystem in Frameworks */,
 			);
@@ -155,6 +158,7 @@
 				DFC64B1F30E0F64B005525F3 /* PersistenceKit */,
 				DFDBAFA230E24F49005C3457 /* DesignSystem */,
 				DFDBAFA530E28812005C3457 /* Common */,
+				DFBD9F7330E4224000DA635C /* AIKit */,
 			);
 			productName = EmailHelper;
 			productReference = DFE7A02E30DEF9E5004D5A11 /* EmailHelper.app */;
@@ -617,6 +621,10 @@
 /* End XCConfigurationList section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		DFBD9F7330E4224000DA635C /* AIKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AIKit;
+		};
 		DFC64B1B30E0F642005525F3 /* ComposeEmailFeature */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ComposeEmailFeature;

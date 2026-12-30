@@ -26,7 +26,6 @@ struct ToneButton: View {
         
         Button(action : {
             onSelection()
-//            isSelected.toggle()
         } , label : {
             VStack(alignment : .center , spacing: 0) {
                 image
@@ -35,6 +34,7 @@ struct ToneButton: View {
                     .padding(EdgeInsets(top: 8, leading: 0, bottom: 0, trailing: 0))
                 Text(text)
                     .foregroundColor(isSelected ? selectedColor : unSelectedTextColor)
+                    .font(.subheadline)
                     .padding(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
             }
             .frame(maxWidth: .infinity)

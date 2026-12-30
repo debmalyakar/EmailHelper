@@ -8,6 +8,7 @@
 import Foundation
 import NavigationKit
 import SwiftUI
+import AIKit
 
 public enum ComposeEmailRoute : Routable {
     case composeEmail
@@ -31,7 +32,9 @@ public final class ComposeEmailCoordinator : Coordinator {
     public func getView(for route: ComposeEmailRoute) -> some View {
         switch route {
         case .composeEmail:
-            let vm = ComposeEmailViewModel()
+            let onDeviceModelAvailability = OnDeviceAIModelAvailabilityImpl()
+            let resolveModelUseCase = ResolveAgentModelsUseCase(availability: onDeviceModelAvailability)
+            let vm = ComposeEmailViewModel(resolveAgentsModelUseCase: resolveModelUseCase)
             ComposeEmailView(viewModel: vm)
         }
     }

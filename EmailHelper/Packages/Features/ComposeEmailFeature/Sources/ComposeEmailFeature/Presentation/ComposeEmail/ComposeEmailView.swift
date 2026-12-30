@@ -7,6 +7,7 @@
 
 import SwiftUI
 import DesignSystem
+import AIKit
 
 struct ComposeEmailView: View {
     @State var viewModel : ComposeEmailViewModel
@@ -139,13 +140,13 @@ struct ComposeEmailView: View {
                 .padding(.leading)
             
             HStack {
-                HelperDisplayView(title: viewModel.understanderText, subTitle: "On-Device", imageName: "text.magnifyingglass", color: Color.blue)
+                HelperDisplayView(title: viewModel.understanderText, subTitle: viewModel.understanderModelText, imageName: "text.magnifyingglass", color: Color.blue)
                     .frame(maxWidth: .infinity)
                 
-                HelperDisplayView(title: viewModel.writerText, subTitle: "On-Device", imageName: "pencil.line", color: Color.purple)
+                HelperDisplayView(title: viewModel.writerText, subTitle: viewModel.writerModelText, imageName: "pencil.line", color: Color.purple)
                     .frame(maxWidth: .infinity)
 
-                HelperDisplayView(title: viewModel.checkerText, subTitle: "On-Device", imageName: "checkmark.seal", color: Color.green)
+                HelperDisplayView(title: viewModel.checkerText, subTitle: viewModel.checkerModelText, imageName: "checkmark.seal", color: Color.green)
                     .frame(maxWidth: .infinity)
             }
             .padding(.top)
@@ -158,6 +159,8 @@ struct ComposeEmailView: View {
 }
 
 #Preview {
-    let vm = ComposeEmailViewModel()
+    let onDeviceModelAvailability = OnDeviceAIModelAvailabilityImpl()
+    let resolveModelUseCase = ResolveAgentModelsUseCase(availability: onDeviceModelAvailability)
+    let vm = ComposeEmailViewModel(resolveAgentsModelUseCase: resolveModelUseCase)
     ComposeEmailView(viewModel: vm)
 }

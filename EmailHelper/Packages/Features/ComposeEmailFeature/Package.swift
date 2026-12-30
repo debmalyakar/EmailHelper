@@ -19,13 +19,14 @@ let package = Package(
         .package(path: "../../NavigationKit"),
         .package(path: "../../DesignSystem"),
         .package(path: "../../Common"),
+        .package(path: "../../AIKit"),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "ComposeEmailFeature",
-            dependencies: ["NavigationKit", "DesignSystem" , "Common"]
+            dependencies: ["NavigationKit", "DesignSystem" , "Common" , "AIKit"]
         ),
         .testTarget(
             name: "ComposeEmailFeatureTests",

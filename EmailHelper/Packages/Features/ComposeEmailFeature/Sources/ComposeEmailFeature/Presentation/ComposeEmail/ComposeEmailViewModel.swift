@@ -27,40 +27,40 @@ final class ComposeEmailViewModel {
     let onDeviceText = "On Device"
     let cloudText = "Cloud"
     
-    let characterLimit : Int = 500
+    var resolveAgentsModelUseCase : ResolveAgentModelsUseCase
+    var characterLimit : Int
+
+    
+    init(resolveAgentsModelUseCase : ResolveAgentModelsUseCase ,
+         characterLimit : Int = 500) {
+        self.resolveAgentsModelUseCase = resolveAgentsModelUseCase
+        self.characterLimit = characterLimit
+    }
+    
     var initialPrompt : String = ""
     
-    var textCount : Int {
-        initialPrompt.count
-    }
+    var textCount : Int { initialPrompt.count }
     
-    func refreshAction() {
-        initialPrompt = ""
-    }
+    func refreshAction() { initialPrompt = "" }
     
     var selectedTone: Tone = .formal
     
-    func formalTapped() {
-        selectedTone = .formal
-    }
+    func formalTapped() { selectedTone = .formal }
     
-    func friendlyTapped() {
-        selectedTone = .friendly
-    }
+    func friendlyTapped() { selectedTone = .friendly }
     
-    func shortTapped() {
-        selectedTone = .short
-    }
+    func shortTapped() { selectedTone = .short }
     
-    var isFormalSelected: Bool {
-        selectedTone == .formal
-    }
+    var isFormalSelected: Bool { selectedTone == .formal }
     
-    var isFriendlySelected: Bool {
-        selectedTone == .friendly
-    }
+    var isFriendlySelected: Bool { selectedTone == .friendly }
     
-    var isShortSelected: Bool {
-        selectedTone == .short
-    }
+    var isShortSelected: Bool { selectedTone == .short }
+    
+    // text for the AiModels
+    var understanderModelText: String { resolveAgentsModelUseCase.understander.getName() }
+    var writerModelText : String { resolveAgentsModelUseCase.writer.getName() }
+    var checkerModelText : String { resolveAgentsModelUseCase.checker.getName() }
+
+    
 }
