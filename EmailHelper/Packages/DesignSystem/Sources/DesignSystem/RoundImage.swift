@@ -7,12 +7,17 @@
 
 import SwiftUI
 
-struct RoundImage: View {
-    
+public struct RoundImage: View {
+
     var imageName: String
     var color: Color
-    
-    var body: some View {
+
+    public init(imageName: String, color: Color) {
+        self.imageName = imageName
+        self.color = color
+    }
+
+    public var body: some View {
         Image(systemName: imageName)
             .padding(15)
             .foregroundStyle(color)

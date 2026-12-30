@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import AIKit
+import SharedDomain
 
 // Use Case (Domain layer)
 struct ResolveAgentModelsUseCase {

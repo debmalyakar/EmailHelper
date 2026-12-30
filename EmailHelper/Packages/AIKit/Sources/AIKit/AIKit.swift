@@ -3,10 +3,7 @@
 
 import Foundation
 import FoundationModels
-
-public protocol OnDeviceAIModelAvailability {
-    func isOnDeviceModelAvailable() -> Bool
-}
+import SharedDomain
 
 // checks availability of onDevice model
 public struct OnDeviceAIModelAvailabilityImpl: OnDeviceAIModelAvailability {
@@ -21,18 +18,3 @@ public struct OnDeviceAIModelAvailabilityImpl: OnDeviceAIModelAvailability {
     }
 }
 
-public enum AiType {
-    case onDevice
-    case cloud
-}
-
-public extension AiType {
-    func getName() -> String {
-        switch self {
-        case .onDevice:
-            return "On Device"
-        case .cloud:
-            return "Cloud"
-        }
-    }
-}

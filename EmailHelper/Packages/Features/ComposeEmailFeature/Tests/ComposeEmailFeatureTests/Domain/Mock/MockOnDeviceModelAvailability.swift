@@ -7,7 +7,7 @@
 
 import Foundation
 @testable import ComposeEmailFeature
-@testable import AIKit
+@testable import SharedDomain
 
 final class MockOnDeviceModelAvailability : OnDeviceAIModelAvailability {
     var onDeviceModelAvailability: Bool

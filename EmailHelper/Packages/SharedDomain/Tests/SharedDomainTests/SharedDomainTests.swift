@@ -1,7 +1,7 @@
 import XCTest
-@testable import Common
+@testable import SharedDomain
 
-final class CommonTests: XCTestCase {
+final class SharedDomainTests: XCTestCase {
     func testExample() throws {
         // XCTest Documentation
         // https://developer.apple.com/documentation/xctest

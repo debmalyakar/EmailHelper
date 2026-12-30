@@ -12,7 +12,7 @@
 		DFC64B1E30E0F647005525F3 /* NavigationKit in Frameworks */ = {isa = PBXBuildFile; productRef = DFC64B1D30E0F647005525F3 /* NavigationKit */; };
 		DFC64B2030E0F64B005525F3 /* PersistenceKit in Frameworks */ = {isa = PBXBuildFile; productRef = DFC64B1F30E0F64B005525F3 /* PersistenceKit */; };
 		DFDBAFA330E24F49005C3457 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = DFDBAFA230E24F49005C3457 /* DesignSystem */; };
-		DFDBAFA630E28812005C3457 /* Common in Frameworks */ = {isa = PBXBuildFile; productRef = DFDBAFA530E28812005C3457 /* Common */; };
+		DFE0773230E5380700E3F1C7 /* SharedDomain in Frameworks */ = {isa = PBXBuildFile; productRef = DFE0773130E5380700E3F1C7 /* SharedDomain */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -43,11 +43,11 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Packages/AIKit,
-				Packages/Common,
 				Packages/DesignSystem,
 				Packages/Features/ComposeEmailFeature,
 				Packages/NavigationKit,
 				Packages/PersistenceKit,
+				Packages/SharedDomain,
 			);
 			target = DFE7A02D30DEF9E5004D5A11 /* EmailHelper */;
 		};
@@ -79,11 +79,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DFDBAFA630E28812005C3457 /* Common in Frameworks */,
 				DFC64B1C30E0F642005525F3 /* ComposeEmailFeature in Frameworks */,
 				DFC64B1E30E0F647005525F3 /* NavigationKit in Frameworks */,
 				DFBD9F7430E4224000DA635C /* AIKit in Frameworks */,
 				DFC64B2030E0F64B005525F3 /* PersistenceKit in Frameworks */,
+				DFE0773230E5380700E3F1C7 /* SharedDomain in Frameworks */,
 				DFDBAFA330E24F49005C3457 /* DesignSystem in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -157,8 +157,8 @@
 				DFC64B1D30E0F647005525F3 /* NavigationKit */,
 				DFC64B1F30E0F64B005525F3 /* PersistenceKit */,
 				DFDBAFA230E24F49005C3457 /* DesignSystem */,
-				DFDBAFA530E28812005C3457 /* Common */,
 				DFBD9F7330E4224000DA635C /* AIKit */,
+				DFE0773130E5380700E3F1C7 /* SharedDomain */,
 			);
 			productName = EmailHelper;
 			productReference = DFE7A02E30DEF9E5004D5A11 /* EmailHelper.app */;
@@ -641,9 +641,9 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = DesignSystem;
 		};
-		DFDBAFA530E28812005C3457 /* Common */ = {
+		DFE0773130E5380700E3F1C7 /* SharedDomain */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = Common;
+			productName = SharedDomain;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

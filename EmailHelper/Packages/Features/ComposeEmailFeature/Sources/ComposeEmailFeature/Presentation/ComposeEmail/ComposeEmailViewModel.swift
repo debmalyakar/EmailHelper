@@ -7,7 +7,7 @@
 
 import Foundation
 import Observation
-import Common
+import SharedDomain
 
 @Observable
 final class ComposeEmailViewModel {

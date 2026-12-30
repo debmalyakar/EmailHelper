@@ -66,12 +66,4 @@ final class ResolveAgenticModelTestCase: XCTestCase {
 
 }
 
-//struct ResolveAgentModelsUseCase {
-//    let availability: OnDeviceAIModelAvailability
-//
-//    var understander: AiType { availability.isOnDeviceModelAvailable() ? .onDevice : .cloud }
-//    var writer: AiType { .cloud }
-//    var checker: AiType { availability.isOnDeviceModelAvailable() ? .onDevice : .cloud }
-//    
-//}
 

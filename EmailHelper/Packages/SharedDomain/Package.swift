@@ -4,26 +4,26 @@
 import PackageDescription
 
 let package = Package(
-    name: "Common",
-    platforms : [
+    name: "SharedDomain",
+    platforms: [
         .iOS(.v17)
     ],
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
-            name: "Common",
-            targets: ["Common"]
+            name: "SharedDomain",
+            targets: ["SharedDomain"]
         ),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "Common"
+            name: "SharedDomain"
         ),
         .testTarget(
-            name: "CommonTests",
-            dependencies: ["Common"]
+            name: "SharedDomainTests",
+            dependencies: ["SharedDomain"]
         ),
     ],
     swiftLanguageModes: [.v6]

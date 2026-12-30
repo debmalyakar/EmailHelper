@@ -16,14 +16,14 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(path: "../../Common"),
+        .package(path: "../../SharedDomain"),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "AIKit",
-            dependencies: ["Common"]
+            dependencies: ["SharedDomain"]
         ),
         .testTarget(
             name: "AIKitTests",
